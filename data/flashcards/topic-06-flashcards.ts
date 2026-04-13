@@ -1,0 +1,23 @@
+import { Flashcard } from '@/types';
+export const topic06Flashcards: Flashcard[] = [
+  { id: 'fc-06-001', topicId: 'topic-06', tags: ['CNN'], front: 'CNNの構造（層の順序）は？', back: '入力画像→[畳み込み層+ReLU]→[プーリング層]→（繰り返し）→[全結合層]→出力。畳み込み層で特徴抽出、プーリングで縮小、全結合で分類。' },
+  { id: 'fc-06-002', topicId: 'topic-06', tags: ['CNN'], front: 'MaxプーリングとAvgプーリングの違いは？', back: 'Max Pooling：領域内の最大値を取る（主流）。Avg Pooling：領域内の平均値を取る。位置の微小なずれに頑健にする効果がある。特徴マップをダウンサンプリング。' },
+  { id: 'fc-06-003', topicId: 'topic-06', tags: ['CNN'], front: 'AlexNet・VGG・ResNetの特徴を比較すると？', back: 'AlexNet(2012)：初のディープCNN、ReLU使用。VGG(2014)：シンプルな3×3畳み込みを深く積む。ResNet(2015)：残差接続で152層実現、ILSVRC人間超え。' },
+  { id: 'fc-06-004', topicId: 'topic-06', tags: ['RNN'], front: 'RNNの問題点は？どうやって解決した？', back: '問題：長い系列での勾配消失→長距離依存を学習できない。解決：LSTM（ゲート機構で記憶制御）、GRU（LSTMの簡略版）、Transformer（Self-Attention）。' },
+  { id: 'fc-06-005', topicId: 'topic-06', tags: ['LSTM'], front: 'LSTMの3つのゲートは？', back: '①入力ゲート（新情報をどれだけ取り込むか）②忘却ゲート（過去情報をどれだけ忘れるか）③出力ゲート（次ステップに何を出力するか）。これらでセル状態を制御。' },
+  { id: 'fc-06-006', topicId: 'topic-06', tags: ['Transformer'], front: 'Transformerが革新的だった理由は？', back: 'RNNを廃止してSelf-Attentionのみで系列全体の関係を一度に計算。並列処理が可能で訓練高速化。長距離依存を効果的に学習。現代LLMの基盤アーキテクチャ。' },
+  { id: 'fc-06-007', topicId: 'topic-06', tags: ['GAN'], front: 'GANの学習の仕組みは？', back: '生成器G：本物らしいデータを生成してDを騙す方向に学習。識別器D：本物と偽物を見分ける方向に学習。両者が競い合うことで生成品質が向上（ミニマックスゲーム）。' },
+  { id: 'fc-06-008', topicId: 'topic-06', tags: ['転移学習'], front: '転移学習の仕組みと利点は？', back: '大量データで事前学習したモデルの重みを別タスクに流用。利点：少量データでも高性能、学習時間短縮。ImageNet学習済み重みを医療画像等に使用可能。' },
+  { id: 'fc-06-009', topicId: 'topic-06', tags: ['Transformer'], front: 'Self-Attention（自己注意機構）とは？', back: '入力の各要素が他の全要素とのアテンション重み（関連度スコア）を計算する機構。文脈に応じた表現を生成。Q（クエリ）・K（キー）・V（バリュー）で計算。' },
+  { id: 'fc-06-010', topicId: 'topic-06', tags: ['生成AI'], front: '拡散モデル（Diffusion Model）の生成の仕組みは？', back: 'データにノイズを段階的に加える「拡散過程」の逆（ノイズ除去）を学習。ランダムノイズから始め段階的にデノイジングして高品質データを生成。Stable Diffusionで使用。' },
+  { id: 'fc-06-011', topicId: 'topic-06', tags: ['自己教師あり学習'], front: '自己教師あり学習とは？', back: 'ラベルなしデータから自動的に教師信号を作って事前学習する方法。例：BERTのマスク言語モデル（穴埋め）、GPTの次単語予測。大量ラベルなしデータを活用。' },
+  { id: 'fc-06-012', topicId: 'topic-06', tags: ['GAN'], front: 'CycleGANで実現できることは？', back: '対応するペアの訓練データなしで2ドメイン間の画像変換。例：馬↔シマウマ、夏↔冬の写真変換。サイクル一貫性損失で両方向の変換を学習。' },
+  { id: 'fc-06-013', topicId: 'topic-06', tags: ['NLP'], front: 'BERTとGPTの違いは？', back: 'BERT：双方向Transformer（エンコーダ）、穴埋めタスクで学習、自然言語理解に優れる。GPT：単方向（左→右）Transformer（デコーダ）、次単語予測、テキスト生成に優れる。' },
+  { id: 'fc-06-014', topicId: 'topic-06', tags: ['CNN'], front: 'MobileNetの特徴は？', back: '深さ方向分離畳み込み（Depthwise Separable Convolution）を使った軽量CNN。スマートフォンやエッジデバイス向け。精度と計算効率のバランスが良い。' },
+  { id: 'fc-06-015', topicId: 'topic-06', tags: ['概念'], front: 'ViT（Vision Transformer）とは？', back: '2020年提案。画像をパッチに分割してTransformerで処理する画像認識モデル。大量データで訓練するとCNNを超える性能。CNNの帰納バイアスなしに学習。' },
+  { id: 'fc-06-016', topicId: 'topic-06', tags: ['VAE'], front: 'VAE（変分オートエンコーダ）とGANの違いは？', back: 'VAE：エンコーダで確率分布にマッピング→サンプリング→デコード。訓練安定。GANより多様性高いが品質は低い傾向。GAN：生成器vs識別器の競争。高品質だが訓練不安定。' },
+  { id: 'fc-06-017', topicId: 'topic-06', tags: ['CNN'], front: '物体検出（Object Detection）の主な手法は？', back: '1段階検出：YOLO・SSD（高速・リアルタイム向け）。2段階検出：Faster R-CNN（高精度だが遅い）。セグメンテーション：Mask R-CNN（ピクセル単位）。' },
+  { id: 'fc-06-018', topicId: 'topic-06', tags: ['学習'], front: 'データ拡張の主な手法は？', back: '回転・反転・切り取り（Crop）・色変換・ノイズ付加・Mixup（2画像の混合）・CutMix。訓練データを人工的に増やして過学習を防ぎ汎化性能を向上させる。' },
+  { id: 'fc-06-019', topicId: 'topic-06', tags: ['Transformer'], front: 'Transformerのエンコーダとデコーダの役割は？', back: 'エンコーダ：入力系列を内部表現に変換（BERTで使用）。デコーダ：内部表現から出力系列を生成（GPTで使用）。seq2seq（翻訳等）は両方を使う（元のTransformer）。' },
+  { id: 'fc-06-020', topicId: 'topic-06', tags: ['概念'], front: 'GRUとLSTMの違いは？', back: 'GRU：更新ゲート+リセットゲートの2ゲート。LSTMの簡略版で計算効率高い。LSTM：入力+忘却+出力の3ゲート。より表現力高い。実用的にはほぼ同等の性能。' },
+];
